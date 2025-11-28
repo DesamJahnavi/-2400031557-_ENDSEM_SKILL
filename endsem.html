@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Notes App</title>
+
+<style>
+body{
+    padding : 10px;
+    background : #f9f4d2;
+}
+
+button{
+    padding : 10px 15px;
+    margin-right : 5px;
+    cursor : pointer;
+}
+
+.note{
+    background : #f3f3f3;
+    margin-top : 10px;
+    border-radius : 5px;
+    padding : 10px;
+}
+</style>
+
+</head>
+<body>
+
+<h2> students Notes App </h2>
+
+<textarea id="noteInput" placeholder="write your note..." rows="4" cols="40"></textarea>
+<br><br>
+
+<button id="addNote" onclick="add()"> Add / Update </button>
+
+<div id="notesList"></div>
+
+<script>
+
+document.onload = load();
+
+function add(){
+    let n = JSON.parse(localStorage.getItem("n")) || [];
+    n.push(noteInput.value);
+    localStorage.setItem("n" , JSON.stringify(n));
+    noteInput.value = "";
+    load();
+}
+
+function edit(i){
+    let n = JSON.parse(localStorage.getItem("n"));
+    n[i] = prompt("Edit :", n[i]);
+    localStorage.setItem("n" , JSON.stringify(n));
+    load();
+}
+
+function del(i){
+    let n = JSON.parse(localStorage.getItem("n"));
+    n.splice(i , 1);
+    localStorage.setItem("n" , JSON.stringify(n));
+    load();
+}
+
+function load(){
+    let n = JSON.parse(localStorage.getItem("n")) || [];
+    let s = "";
+
+    for(let i = 0; i < n.length; i++){
+        s += "<div class='note'>" +
+        n[i] +
+        "<br>" +
+        "<button onclick='edit(" + i + ")'>Edit</button>" +
+        "<button onclick='del(" + i + ")'>Delete</button>" +
+        "</div>";
+    }
+
+    notesList.innerHTML = s;
+}
+
+</script>
+
+</body>
+</html>
